@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dray's Hellhound — Command Reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fire:    #ff6a00;
+    --gold:    #ffc857;
+    --ember:   #ff3c00;
+    --void:    #0a0608;
+    --dark:    #110d0f;
+    --panel:   rgba(10,6,8,0.82);
+    --border:  rgba(255,106,0,0.25);
+    --shard:   #9b30ff;
+    --prism:   #6b2dcc;
+    --glass:   #4a1e99;
+    --muted:   #a08070;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--void);
+    color: #e8d5c0;
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.65;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    width: 100%;
+    min-height: 380px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding-bottom: 3rem;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('houndbanner.png');
+    background-size: cover;
+    background-position: center 30%;
+    filter: brightness(0.6);
+    z-index: 0;
+  }
+
+  .hero-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 30%, var(--void) 100%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+  }
+
+  .hero-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(2rem, 6vw, 4.5rem);
+    font-weight: 900;
+    color: var(--gold);
+    text-shadow:
+      0 0 40px rgba(255,106,0,0.9),
+      0 0 80px rgba(255,60,0,0.5),
+      2px 2px 0 #000;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+  }
+
+  .hero-sub {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(0.85rem, 2vw, 1.1rem);
+    color: var(--muted);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-top: 0.5rem;
+  }
+
+  /* ── CURRENCY BAR ── */
+  .currency-bar {
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    padding: 2rem 1rem 2.5rem;
+    flex-wrap: wrap;
+  }
+
+  .currency-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    animation: floatUp 0.6s ease both;
+  }
+  .currency-item:nth-child(2) { animation-delay: 0.1s; }
+  .currency-item:nth-child(3) { animation-delay: 0.2s; }
+
+  @keyframes floatUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .currency-img {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 18px rgba(155,48,255,0.7));
+    transition: transform 0.3s, filter 0.3s;
+  }
+  .currency-item:hover .currency-img {
+    transform: scale(1.12) translateY(-4px);
+    filter: drop-shadow(0 0 30px rgba(155,48,255,1));
+  }
+
+  .currency-name {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .currency-desc {
+    font-size: 0.82rem;
+    color: var(--muted);
+    text-align: center;
+    max-width: 140px;
+    line-height: 1.4;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--fire), transparent);
+    margin: 0.5rem 0 2.5rem;
+    opacity: 0.5;
+  }
+
+  /* ── LAYOUT ── */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1.5rem 5rem;
+  }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+    margin-top: 3rem;
+  }
+
+  .section-icon { font-size: 1.4rem; }
+
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--fire);
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--border), transparent);
+  }
+
+  /* ── COMMAND GRID ── */
+  .cmd-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .cmd-card {
+    background: var(--panel);
+    padding: 1.1rem 1.4rem;
+    transition: background 0.2s;
+    position: relative;
+  }
+
+  .cmd-card:hover {
+    background: rgba(255,106,0,0.07);
+  }
+
+  .cmd-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 2px;
+    background: transparent;
+    transition: background 0.2s;
+  }
+  .cmd-card:hover::before { background: var(--fire); }
+
+  .cmd-name {
+    font-family: 'Courier New', monospace;
+    font-size: 1rem;
+    font-weight: bold;
+    color: var(--gold);
+    margin-bottom: 0.3rem;
+  }
+
+  .cmd-name .prefix { color: var(--fire); }
+
+  .cmd-args {
+    font-family: 'Courier New', monospace;
+    font-size: 0.78rem;
+    color: #a07850;
+    margin-bottom: 0.5rem;
+  }
+
+  .cmd-desc {
+    font-size: 0.9rem;
+    color: #c0a890;
+    line-height: 1.5;
+  }
+
+  .cmd-tag {
+    display: inline-block;
+    font-family: 'Cinzel', serif;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.15rem 0.5rem;
+    border-radius: 3px;
+    margin-bottom: 0.4rem;
+  }
+  .tag-vip   { background: rgba(255,200,87,0.15); color: var(--gold); border: 1px solid rgba(255,200,87,0.3); }
+  .tag-mod   { background: rgba(255,60,0,0.12);   color: #ff7744;     border: 1px solid rgba(255,60,0,0.3); }
+  .tag-admin { background: rgba(155,48,255,0.12); color: #bb88ff;     border: 1px solid rgba(155,48,255,0.3); }
+  .tag-auto  { background: rgba(0,200,100,0.1);   color: #66dd99;     border: 1px solid rgba(0,200,100,0.25); }
+
+  /* ── PLATFORM BADGE ── */
+  .platforms {
+    display: flex;
+    gap: 0.4rem;
+    margin-bottom: 0.4rem;
+  }
+  .plat {
+    font-size: 0.65rem;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.08em;
+    padding: 0.1rem 0.45rem;
+    border-radius: 3px;
+    text-transform: uppercase;
+  }
+  .plat-discord { background: rgba(88,101,242,0.2); color: #9ba8ff; border: 1px solid rgba(88,101,242,0.4); }
+  .plat-kick    { background: rgba(83,252,83,0.1);  color: #88ee88; border: 1px solid rgba(83,252,83,0.3); }
+
+  /* ── FORGE CALLOUT ── */
+  .forge-box {
+    background: linear-gradient(135deg, rgba(155,48,255,0.08), rgba(74,30,153,0.12));
+    border: 1px solid rgba(155,48,255,0.3);
+    border-radius: 6px;
+    padding: 1.5rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-top: 2.5rem;
+  }
+
+  .forge-imgs {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.4rem;
+    color: var(--muted);
+  }
+
+  .forge-img { width: 52px; height: 52px; object-fit: contain; filter: drop-shadow(0 0 10px rgba(155,48,255,0.5)); }
+
+  .forge-text h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    color: var(--gold);
+    margin-bottom: 0.3rem;
+  }
+  .forge-text p { font-size: 0.9rem; color: var(--muted); }
+  .forge-text code {
+    font-family: 'Courier New', monospace;
+    background: rgba(155,48,255,0.15);
+    padding: 0.1rem 0.4rem;
+    border-radius: 3px;
+    color: #cc99ff;
+    font-size: 0.85rem;
+  }
+
+  /* ── TIERS ── */
+  .tier-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .tier-row {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 0.9rem 1.4rem;
+    background: var(--panel);
+    transition: background 0.2s;
+  }
+  .tier-row:hover { background: rgba(255,106,0,0.06); }
+
+  .tier-emoji { font-size: 1.5rem; width: 2rem; text-align: center; }
+  .tier-name  { font-family: 'Cinzel', serif; font-size: 0.95rem; color: var(--gold); min-width: 140px; }
+  .tier-score { font-family: 'Courier New', monospace; font-size: 0.8rem; color: var(--fire); min-width: 80px; }
+  .tier-bonus { font-size: 0.85rem; color: var(--muted); }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    font-size: 0.8rem;
+    color: #5a4a40;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.1em;
+    border-top: 1px solid rgba(255,106,0,0.1);
+  }
+
+  /* ── SCROLL ANIMATION ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 600px) {
+    .cmd-grid { grid-template-columns: 1fr; }
+    .forge-box { flex-direction: column; }
+    .tier-name { min-width: 110px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">Dray's Hellhound</h1>
+    <p class="hero-sub">Economy &amp; Loyalty Bot — Kick &amp; Discord</p>
+  </div>
+</header>
+
+<!-- CURRENCY -->
+<div class="container">
+  <div class="currency-bar">
+    <div class="currency-item">
+      <img src="houndshard.png" alt="Shards" class="currency-img">
+      <span class="currency-name">Shards</span>
+      <span class="currency-desc">Everyday currency. Earn via daily, tasks &amp; gifts.</span>
+    </div>
+    <div class="currency-item">
+      <img src="houndprism.png" alt="Prisms" class="currency-img">
+      <span class="currency-name">Prisms</span>
+      <span class="currency-desc">Engagement currency. Earned through dailies &amp; raids.</span>
+    </div>
+    <div class="currency-item">
+      <img src="houndglass.png" alt="Hellglass" class="currency-img">
+      <span class="currency-name">Hellglass</span>
+      <span class="currency-desc">Prestige currency. Forged only — cannot be gifted.</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- USER COMMANDS -->
+  <div class="section-header reveal">
+    <span class="section-icon">⚔️</span>
+    <span class="section-title">User Commands</span>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="cmd-grid reveal">
+    <div class="cmd-card">
+      <div class="platforms"><span class="plat plat-kick">Kick</span><span class="plat plat-discord">Discord</span></div>
+      <div class="cmd-name"><span class="prefix">!</span>balance &nbsp;<span style="color:#555;font-size:0.8rem">/</span>&nbsp; <span class="prefix">/</span>balance</div>
+      <div class="cmd-desc">Check your current wallet — shards, prisms, hellglass, score &amp; tier.</div>
+    </div>
+    <div class="cmd-card">
+      <div class="platforms"><span class="plat plat-kick">Kick</span><span class="plat plat-discord">Discord</span></div>
+      <div class="cmd-name"><span class="prefix">!</span>daily &nbsp;/ <span class="prefix">/</span>daily</div>
+      <div class="cmd-desc">Claim your daily reward. Resets every 12 hours. VIPs get double shards. Builds a streak for bonus rewards.</div>
+    </div>
+    <div class="cmd-card">
+      <div class="platforms"><span class="plat plat-kick">Kick</span><span class="plat plat-discord">Discord</span></div>
+      <div class="cmd-name"><span class="prefix">!</span>earn &nbsp;/ <span class="prefix">/</span>earn</div>
+      <div class="cmd-desc">See all available tasks, your completion status, and the forge cost at a glance.</div>
+    </div>
+    <div class="cmd-card">
+      <div class="platforms"><span class="plat plat-kick">Kick</span><span class="plat plat-discord">Discord</span></div>
+      <div class="cmd-name"><span class="prefix">!</span>task <span style="opacity:0.5">&lt;id&gt;</span> &nbsp;/ <span class="prefix">/</span>task</div>
+      <div class="cmd-args">follow · sub · discord · chat10 · gifted · streak3 · resub · raid · share</div>
+      <div class="cmd-desc">Complete a task to earn currency. Discord shows a dropdown. Tasks have cooldowns to prevent spam.</div>
+    </div>
+    <div class="cmd-card">
+      <div class="platforms"><span class="plat plat-kick">Kick</span><span class="plat plat-discord">Discord</span></div>
+      <div class="cmd-name"><span class="prefix">!</span>forge &nbsp;/ <span class="prefix">/</span>forge</div>
+      <div class="cmd-desc">Trade 200 shards + 50 prisms for 1 hellglass. Requires confirmation step. Hellglass cannot be gifted or lost.</div>
+    </div>
+    <div class="cmd-card">
+      <div class="platforms"><span class="plat plat-kick">Kick</span><span class="plat plat-discord">Discord</span></div>
+      <div class="cmd-name"><span class="prefix">!</span>shop &nbsp;/ <span class="prefix">/</span>shop</div>
+      <div class="cmd-desc">Browse Dray's shop. Shows all active items, prices, stock, and categories.</div>
+    </div>
+    <div class="cmd-card">
+      <div class="platforms"><span class="plat plat-kick">Kick</span><span class="plat plat-discord">Discord</span></div>
+      <div class="cmd-name"><span class="prefix">!</span>buy <span style="opacity:0.5">&lt;id&gt;</span> &nbsp;/ <span class="prefix">/</span>buy</div>
+      <div class="cmd-desc">Purchase an item from the shop. Requires a confirmation step. Manual items are queued for Dray to fulfill.</div>
+    </div>
+    <div class="cmd-card">
+      <div class="platforms"><span class="plat plat-kick">Kick</span><span class="plat plat-discord">Discord</span></div>
+      <div class="cmd-name"><span class="prefix">!</span>gift <span style="opacity:0.5">@user &lt;amount&gt; [currency]</span></div>
+      <div class="cmd-desc">Send shards or prisms to another user. Hellglass cannot be gifted. Minimum 10 to claim the gifted task.</div>
+    </div>
+    <div class="cmd-card">
+      <div class="platforms"><span class="plat plat-kick">Kick</span><span class="plat plat-discord">Discord</span></div>
+      <div class="cmd-name"><span class="prefix">!</span>gifts &nbsp;/ <span class="prefix">/</span>gifts</div>
+      <div class="cmd-desc">View your pending unclaimed gifts from other users.</div>
+    </div>
+    <div class="cmd-card">
+      <div class="platforms"><span class="plat plat-kick">Kick</span><span class="plat plat-discord">Discord</span></div>
+      <div class="cmd-name"><span class="prefix">!</span>claim <span style="opacity:0.5">&lt;id / all&gt;</span></div>
+      <div class="cmd-desc">Claim a specific gift by ID, or use <code style="font-size:0.8rem;background:rgba(255,255,255,0.06);padding:0 4px;border-radius:3px">all</code> to claim everything at once.</div>
+    </div>
+    <div class="cmd-card">
+      <div class="platforms"><span class="plat plat-kick">Kick</span><span class="plat plat-discord">Discord</span></div>
+      <div class="cmd-name"><span class="prefix">!</span>rank &nbsp;/ <span class="prefix">/</span>rank</div>
+      <div class="cmd-desc">See your leaderboard position, tier, score, and streak across all platforms.</div>
+    </div>
+    <div class="cmd-card">
+      <div class="platforms"><span class="plat plat-kick">Kick</span><span class="plat plat-discord">Discord</span></div>
+      <div class="cmd-name"><span class="prefix">!</span>leaderboard &nbsp;/ <span class="prefix">/</span>leaderboard</div>
+      <div class="cmd-desc">Top 10 across both Kick and Discord. Shows platform tag, tier, and score.</div>
+    </div>
+    <div class="cmd-card">
+      <div class="platforms"><span class="plat plat-kick">Kick</span><span class="plat plat-discord">Discord</span></div>
+      <div class="cmd-name"><span class="prefix">!</span>purchases &nbsp;/ <span class="prefix">/</span>purchases</div>
+      <div class="cmd-desc">View your purchase history — last 10 items bought.</div>
+    </div>
+    <div class="cmd-card">
+      <div class="platforms"><span class="plat plat-kick">Kick</span><span class="plat plat-discord">Discord</span></div>
+      <div class="cmd-name"><span class="prefix">!</span>history &nbsp;/ <span class="prefix">/</span>history</div>
+      <div class="cmd-desc">View your recent transaction history — earnings, spends, gifts.</div>
+    </div>
+    <div class="cmd-card">
+      <div class="platforms"><span class="plat plat-kick">Kick</span></div>
+      <div class="cmd-name"><span class="prefix">!</span>help</div>
+      <div class="cmd-desc">Print the full command list in chat.</div>
+    </div>
+  </div>
+
+  <!-- FORGE CALLOUT -->
+  <div class="forge-box reveal">
+    <div class="forge-imgs">
+      <img src="houndshard.png" class="forge-img" alt="Shards">
+      <span>×200</span>
+      <span style="color:#555">+</span>
+      <img src="houndprism.png" class="forge-img" alt="Prisms">
+      <span>×50</span>
+      <span style="color:#555">→</span>
+      <img src="houndglass.png" class="forge-img" alt="Hellglass">
+      <span>×1</span>
+    </div>
+    <div class="forge-text">
+      <h3>The Forge</h3>
+      <p>Trade shards and prisms to forge <strong style="color:#cc99ff">Hellglass</strong> — the rarest currency.<br>
+      On Kick: <code>!forge</code> then <code>!forge confirm</code>.<br>
+      On Discord: <code>/forge</code> and click the confirm button.</p>
+    </div>
+  </div>
+
+  <!-- TASK LIST -->
+  <div class="section-header reveal" style="margin-top:3.5rem">
+    <span class="section-icon">📋</span>
+    <span class="section-title">Tasks</span>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="cmd-grid reveal">
+    <div class="cmd-card">
+      <span class="cmd-tag tag-auto">One-time</span>
+      <div class="cmd-name">❤️ follow</div>
+      <div class="cmd-desc">Follow the channel. +5 shards.</div>
+    </div>
+    <div class="cmd-card">
+      <span class="cmd-tag tag-auto">One-time</span>
+      <div class="cmd-name">⭐ sub</div>
+      <div class="cmd-desc">Subscribe to the channel. +25 shards.</div>
+    </div>
+    <div class="cmd-card">
+      <span class="cmd-tag tag-auto">One-time</span>
+      <div class="cmd-name">🎮 discord</div>
+      <div class="cmd-desc">Join the Discord server. +10 shards.</div>
+    </div>
+    <div class="cmd-card">
+      <span class="cmd-tag" style="background:rgba(255,106,0,0.1);color:#ff9944;border:1px solid rgba(255,106,0,0.3)">24h cooldown</span>
+      <div class="cmd-name">💬 chat10</div>
+      <div class="cmd-desc">Chat 10 messages during a stream. +3 shards. Honor system.</div>
+    </div>
+    <div class="cmd-card">
+      <span class="cmd-tag" style="background:rgba(255,106,0,0.1);color:#ff9944;border:1px solid rgba(255,106,0,0.3)">24h cooldown</span>
+      <div class="cmd-name">🎁 gifted</div>
+      <div class="cmd-desc">Gift someone at least 10 shards. +5 shards. Verified against gift history.</div>
+    </div>
+    <div class="cmd-card">
+      <span class="cmd-tag" style="background:rgba(255,106,0,0.1);color:#ff9944;border:1px solid rgba(255,106,0,0.3)">72h cooldown</span>
+      <div class="cmd-name">🔥 streak3</div>
+      <div class="cmd-desc">Maintain a 3-day daily streak. +10 shards.</div>
+    </div>
+    <div class="cmd-card">
+      <span class="cmd-tag" style="background:rgba(255,106,0,0.1);color:#ff9944;border:1px solid rgba(255,106,0,0.3)">30d cooldown</span>
+      <div class="cmd-name">⭐ resub</div>
+      <div class="cmd-desc">Resubscribe to the channel. +15 shards.</div>
+    </div>
+    <div class="cmd-card">
+      <span class="cmd-tag" style="background:rgba(155,48,255,0.1);color:#bb88ff;border:1px solid rgba(155,48,255,0.3)">48h cooldown</span>
+      <div class="cmd-name">⚔️ raid</div>
+      <div class="cmd-desc">Raid another channel. +5 prisms.</div>
+    </div>
+    <div class="cmd-card">
+      <span class="cmd-tag" style="background:rgba(255,106,0,0.1);color:#ff9944;border:1px solid rgba(255,106,0,0.3)">7d cooldown</span>
+      <div class="cmd-name">📢 share</div>
+      <div class="cmd-desc">Share the stream. +5 shards. Honor system.</div>
+    </div>
+  </div>
+
+  <!-- TIERS -->
+  <div class="section-header reveal" style="margin-top:3.5rem">
+    <span class="section-icon">🏆</span>
+    <span class="section-title">Loyalty Tiers</span>
+    <div class="section-line"></div>
+  </div>
+  <p class="reveal" style="color:var(--muted);font-size:0.9rem;margin-bottom:1.25rem">Tiers are based on your total score (earned + spent). Reaching a new tier grants a one-time bonus.</p>
+
+  <div class="tier-list reveal">
+    <div class="tier-row">
+      <span class="tier-emoji">🔥</span>
+      <span class="tier-name">Dray's Chosen</span>
+      <span class="tier-score">1000+</span>
+      <span class="tier-bonus">+25 shards one-time bonus</span>
+    </div>
+    <div class="tier-row">
+      <span class="tier-emoji">🐺</span>
+      <span class="tier-name">Hellhound</span>
+      <span class="tier-score">500+</span>
+      <span class="tier-bonus">+15 shards one-time bonus</span>
+    </div>
+    <div class="tier-row">
+      <span class="tier-emoji">🟠</span>
+      <span class="tier-name">Prism Guard</span>
+      <span class="tier-score">200+</span>
+      <span class="tier-bonus">+10 shards one-time bonus</span>
+    </div>
+    <div class="tier-row">
+      <span class="tier-emoji">🔴</span>
+      <span class="tier-name">Cinder</span>
+      <span class="tier-score">50+</span>
+      <span class="tier-bonus">+5 shards one-time bonus</span>
+    </div>
+    <div class="tier-row">
+      <span class="tier-emoji">💀</span>
+      <span class="tier-name">Hellbound</span>
+      <span class="tier-score">0+</span>
+      <span class="tier-bonus">Starting tier — no bonus</span>
+    </div>
+  </div>
+
+  <!-- MOD COMMANDS -->
+  <div class="section-header reveal" style="margin-top:3.5rem">
+    <span class="section-icon">🛡️</span>
+    <span class="section-title">Mod Commands</span>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="cmd-grid reveal">
+    <div class="cmd-card">
+      <span class="cmd-tag tag-mod">Mod</span>
+      <div class="platforms"><span class="plat plat-kick">Kick</span><span class="plat plat-discord">Discord</span></div>
+      <div class="cmd-name"><span class="prefix">!</span>mod ban <span style="opacity:0.5">@user [reason]</span></div>
+      <div class="cmd-desc">Bot-ban a user from using commands.</div>
+    </div>
+    <div class="cmd-card">
+      <span class="cmd-tag tag-mod">Mod</span>
+      <div class="platforms"><span class="plat plat-kick">Kick</span><span class="plat plat-discord">Discord</span></div>
+      <div class="cmd-name"><span class="prefix">!</span>mod unban <span style="opacity:0.5">@user</span></div>
+      <div class="cmd-desc">Remove a bot-ban from a user.</div>
+    </div>
+    <div class="cmd-card">
+      <span class="cmd-tag tag-mod">Mod</span>
+      <div class="platforms"><span class="plat plat-kick">Kick</span><span class="plat plat-discord">Discord</span></div>
+      <div class="cmd-name"><span class="prefix">!</span>mod warn <span style="opacity:0.5">@user &lt;reason&gt;</span></div>
+      <div class="cmd-desc">Issue a warning to a user. Logged permanently.</div>
+    </div>
+    <div class="cmd-card">
+      <span class="cmd-tag tag-mod">Mod</span>
+      <div class="platforms"><span class="plat plat-kick">Kick</span><span class="plat plat-discord">Discord</span></div>
+      <div class="cmd-name"><span class="prefix">!</span>mod warnings <span style="opacity:0.5">@user</span></div>
+      <div class="cmd-desc">View all warnings for a user.</div>
+    </div>
+    <div class="cmd-card">
+      <span class="cmd-tag tag-mod">Mod</span>
+      <div class="platforms"><span class="plat plat-kick">Kick</span><span class="plat plat-discord">Discord</span></div>
+      <div class="cmd-name"><span class="prefix">!</span>mod clearwarnings <span style="opacity:0.5">@user</span></div>
+      <div class="cmd-desc">Clear all warnings for a user.</div>
+    </div>
+    <div class="cmd-card">
+      <span class="cmd-tag tag-mod">Mod</span>
+      <div class="platforms"><span class="plat plat-kick">Kick</span></div>
+      <div class="cmd-name"><span class="prefix">!</span>mod banlist</div>
+      <div class="cmd-desc">List all bot-banned users.</div>
+    </div>
+  </div>
+
+  <!-- ADMIN COMMANDS -->
+  <div class="section-header reveal" style="margin-top:3.5rem">
+    <span class="section-icon">🔐</span>
+    <span class="section-title">Admin Commands</span>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="cmd-grid reveal">
+    <div class="cmd-card">
+      <span class="cmd-tag tag-admin">Admin</span>
+      <div class="cmd-name"><span class="prefix">!</span>admin stats</div>
+      <div class="cmd-desc">Overview: user counts, purchases, pending orders, total currency in circulation.</div>
+    </div>
+    <div class="cmd-card">
+      <span class="cmd-tag tag-admin">Admin</span>
+      <div class="cmd-name"><span class="prefix">!</span>admin addbalance <span style="opacity:0.5">@user &lt;n&gt; &lt;currency&gt;</span></div>
+      <div class="cmd-desc">Add currency to a user's wallet.</div>
+    </div>
+    <div class="cmd-card">
+      <span class="cmd-tag tag-admin">Admin</span>
+      <div class="cmd-name"><span class="prefix">!</span>admin removebalance <span style="opacity:0.5">@user &lt;n&gt; &lt;currency&gt;</span></div>
+      <div class="cmd-desc">Remove currency from a user's wallet.</div>
+    </div>
+    <div class="cmd-card">
+      <span class="cmd-tag tag-admin">Admin</span>
+      <div class="cmd-name"><span class="prefix">!</span>admin setvip <span style="opacity:0.5">@user on/off</span></div>
+      <div class="cmd-desc">Grant or revoke VIP status (double daily shards).</div>
+    </div>
+    <div class="cmd-card">
+      <span class="cmd-tag tag-admin">Admin</span>
+      <div class="cmd-name"><span class="prefix">!</span>admin givehellglass <span style="opacity:0.5">@user</span></div>
+      <div class="cmd-desc">Grant 1 hellglass to a user. Limited to once per admin per calendar month.</div>
+    </div>
+    <div class="cmd-card">
+      <span class="cmd-tag tag-admin">Admin</span>
+      <div class="cmd-name"><span class="prefix">!</span>admin additem</div>
+      <div class="cmd-args">name|desc|price|qty|category|emoji|tag|currency|fulfillment</div>
+      <div class="cmd-desc">Add a new item to the shop. Use <code style="font-size:0.8rem;background:rgba(255,255,255,0.06);padding:0 4px;border-radius:3px">auto</code> or <code style="font-size:0.8rem;background:rgba(255,255,255,0.06);padding:0 4px;border-radius:3px">manual</code> for fulfillment.</div>
+    </div>
+    <div class="cmd-card">
+      <span class="cmd-tag tag-admin">Admin</span>
+      <div class="cmd-name"><span class="prefix">!</span>admin restock <span style="opacity:0.5">&lt;id&gt; &lt;qty&gt;</span></div>
+      <div class="cmd-desc">Add stock to an existing shop item.</div>
+    </div>
+    <div class="cmd-card">
+      <span class="cmd-tag tag-admin">Admin</span>
+      <div class="cmd-name"><span class="prefix">!</span>admin orders</div>
+      <div class="cmd-desc">View all pending manual orders waiting to be fulfilled.</div>
+    </div>
+    <div class="cmd-card">
+      <span class="cmd-tag tag-admin">Admin</span>
+      <div class="cmd-name"><span class="prefix">!</span>admin complete <span style="opacity:0.5">&lt;order id&gt;</span></div>
+      <div class="cmd-desc">Mark a manual order as fulfilled.</div>
+    </div>
+    <div class="cmd-card">
+      <span class="cmd-tag tag-admin">Admin</span>
+      <div class="cmd-name"><span class="prefix">!</span>admin refund <span style="opacity:0.5">&lt;order id&gt;</span></div>
+      <div class="cmd-desc">Refund a manual order and return the currency to the buyer.</div>
+    </div>
+    <div class="cmd-card">
+      <span class="cmd-tag tag-admin">Admin</span>
+      <div class="cmd-name"><span class="prefix">!</span>admin addmod / removemod <span style="opacity:0.5">@user</span></div>
+      <div class="cmd-desc">Add or remove a Kick moderator at runtime.</div>
+    </div>
+    <div class="cmd-card">
+      <span class="cmd-tag tag-admin">Admin</span>
+      <div class="cmd-name"><span class="prefix">!</span>admin giftlimit <span style="opacity:0.5">[n]</span></div>
+      <div class="cmd-desc">Set or view the global daily gift limit per user.</div>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<footer>
+  🐺 Dray's Hellhound &nbsp;·&nbsp; Kick &amp; Discord Economy Bot &nbsp;·&nbsp; kick.com/dray_kz
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
